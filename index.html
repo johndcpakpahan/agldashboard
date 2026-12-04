@@ -260,10 +260,10 @@ function cmpFin(){const a=stat(P),b=stat(P2);return cHead()+`<div class="grid kp
 function projAkhir(){const y=T.getFullYear(),m=T.getMonth(),ym=y*100+m+1,L=FIN.filter(x=>Math.floor(x.d.k/100)===ym);if(!L.length)return'-';
   const last=L.reduce((a,x)=>Math.max(a,x.d.k),0),mtd=L.reduce((a,x)=>a+x.tot,0),avg=mtd/L.length;
   let rem=0;for(let d=new Date(y,m,last%100+1);d.getMonth()===m;d.setDate(d.getDate()+1)){const w=d.getDay();if(w>0&&w<6)rem++}
-  return rps((mtd+avg*rem)*0.46-4900000)}
+  return rps((mtd+avg*rem)*0.46-5100000)}
 /* true hanya jika periode = tanggal 1 sampai tanggal terakhir di satu bulan kalender yang sama */
 const fullR=r=>{const a=r.s.split('-').map(Number),b=r.e.split('-').map(Number);return a[2]===1&&a[0]===b[0]&&a[1]===b[1]&&b[2]===new Date(b[0],b[1],0).getDate()};
-const nettTxt=tt=>{const NT='<span style="font-size:15px;font-weight:600;color:var(--mu)">Periode tidak full 1 bulan</span>';if(!CMP)return fullR(P)?rps(tt*0.46-4900000):NT;const f=(r,t)=>fullR(r)?rps(t*0.46-4900000):'<span style="font-size:15px;font-weight:600;color:var(--mu)">tidak full 1 bulan</span>';return`<div style="font-size:16px">A: ${f(P,tt)}</div><div style="font-size:16px">B: ${f(P2,stat(P2).tot)}</div>`};
+const nettTxt=tt=>{const NT='<span style="font-size:15px;font-weight:600;color:var(--mu)">Periode tidak full 1 bulan</span>';if(!CMP)return fullR(P)?rps(tt*0.46-5100000):NT;const f=(r,t)=>fullR(r)?rps(t*0.46-5100000):'<span style="font-size:15px;font-weight:600;color:var(--mu)">tidak full 1 bulan</span>';return`<div style="font-size:16px">A: ${f(P,tt)}</div><div style="font-size:16px">B: ${f(P2,stat(P2).tot)}</div>`};
 function pgFin(){
   const F=FIN.filter(inP).sort((a,b)=>sortF*(a.d.k-b.d.k||a.i-b.i)),S=k=>F.reduce((a,d)=>a+d[k],0),es=ORD.filter(inP).reduce((a,o)=>a+o.tot,0),tt=S('tot'),proj=projAkhir(),EM=new Map(),cl=(t,e)=>t<e?'dn':t>e?'up':'',ef=d=>EM.get(d.d.k)||0;ORD.forEach(o=>EM.set(o.d.k,(EM.get(o.d.k)||0)+o.tot));
   if(!F.length)return'<h1>Keuangan</h1><div class="empty">Tidak ada data pada periode ini.</div>';
@@ -306,8 +306,8 @@ function calcUpd(){const hp=CS.p!=='',ho=CS.o!=='';
   $('cxp').hidden=!hp;$('cxo').hidden=!ho;
   $('cof').textContent=ho?'= '+rp(+CS.o):'';
   let v=null;
-  if(hp){const n=parseFloat(CS.p.replace(',','.'));if(!isNaN(n))v=n*21000*21*0.46-4900000}
-  else if(ho)v=(+CS.o)*21*0.46-4900000;
+  if(hp){const n=parseFloat(CS.p.replace(',','.'));if(!isNaN(n))v=n*21000*21*0.46-5100000}
+  else if(ho)v=(+CS.o)*21*0.46-5100000;
   $('cv').textContent=v===null?'–':rps(Math.round(v))}
 const PG={ringkasan:{n:'Ringkasan',i:'dash',f:pgRing,d:['fin','ord']},finance:{n:'Keuangan',i:'wallet',f:pgFin,d:['fin','ord']},pesanan:{n:'Detail Pesanan',i:'list',f:pgPes,d:['ord','non']},hitung:{n:'Hitung Proyeksi',i:'calc',f:pgHitung,d:[]}};
 const route=()=>{const h=(location.hash||'').slice(1);return PG[h]?h:'ringkasan'};
